@@ -2,7 +2,7 @@
 #
 #    devctl
 #
-#    https://github.com/giantswarm/devctl/blob/f97c900169e34fdb9d4bbf2f39648c5e2c2276d9/pkg/gen/input/workflows/internal/file/mctl_validate_config.yaml.template
+#    https://github.com/giantswarm/devctl/blob/c977798756bef9a735d31630cdfdde0352e7bf55/pkg/gen/input/workflows/internal/file/mctl_validate_config.yaml.template
 #
 
 # Runs `mctl validate-config` on init PRs; silent until `mctl config` has run, then prompts for /create-mc.
@@ -49,7 +49,7 @@ jobs:
 
       - name: Generate app token
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ secrets.MCTL_APP_ID }}
           private-key: ${{ secrets.MCTL_APP_PRIVATE_KEY }}
@@ -106,7 +106,7 @@ jobs:
                 output,
                 '```',
                 '',
-                'Run `/config` if you have not done so yet, or check the CCR and',
+                'Run `mctl config` (or `/config`) if you have not done so yet, or check the CCR and',
                 'installations PRs for missing files.',
               ].join('\n'),
             });
@@ -141,7 +141,7 @@ jobs:
                 '',
               ] : []),
               'Approve the CCR PR before commenting `/create-mc`; the bot can\'t merge it without a review.',
-              'Comment `/create-mc` on this PR when you are ready to start the bootstrap pipeline.',
+              'Comment `/create-mc` on this PR when you are ready to start the bootstrap pipeline, or run `mctl create mc` locally.',
             ].join('\n');
 
             const comments = await github.paginate(github.rest.issues.listComments, {
