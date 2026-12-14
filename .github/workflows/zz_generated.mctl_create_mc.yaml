@@ -2,7 +2,7 @@
 #
 #    devctl
 #
-#    https://github.com/giantswarm/devctl/blob/0997642cd329decf1aba12d793ed220175aba1a5/pkg/gen/input/workflows/internal/file/mctl_create_mc.yaml.template
+#    https://github.com/giantswarm/devctl/blob/c977798756bef9a735d31630cdfdde0352e7bf55/pkg/gen/input/workflows/internal/file/mctl_create_mc.yaml.template
 #
 
 # `/create-mc` on an init PR merges the CCR PR (Flux reads it during bootstrap) and fires the Tekton mctl-create-mc pipeline.
@@ -138,7 +138,7 @@ jobs:
 
       - name: Generate app token
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ secrets.MCTL_APP_ID }}
           private-key: ${{ secrets.MCTL_APP_PRIVATE_KEY }}
